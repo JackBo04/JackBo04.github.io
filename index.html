@@ -1,0 +1,98 @@
+---
+layout: default
+permalink: /
+---
+
+<section class="intro" aria-labelledby="name">
+  <div class="identity">
+    <h1 id="name">Huangbo Zou</h1>
+    <p class="affiliation">MSAI student at <a href="https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-artificial-intelligence">NTU&nbsp;Singapore</a> <span>·</span> Spring 2027</p>
+  </div>
+  <img class="portrait" src="/images/zhb.jpg" alt="Huangbo Zou holding a camera" width="1921" height="1280" fetchpriority="high">
+  <div class="bio">
+    <p>I study 3D perception and spatial reasoning. I’m interested in how models locate particles in cryo-electron tomograms and how vision-language models estimate object rotation.</p>
+    <p>I’ve worked with Prof. <a href="https://haibinling.github.io/">Haibin Ling</a> at <a href="https://www.westlake.edu.cn/">Westlake University</a> as a research assistant. I earned my B.Eng. at <a href="https://en.tongji.edu.cn/">Tongji University</a>.</p>
+    <div class="contact">
+      <a href="mailto:{{ site.footer-links.email }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+        {{ site.footer-links.email }}
+      </a>
+      <a href="https://github.com/JackBo04">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21.5C4 23 4 19 2 18m14 4v-3.9a3.4 3.4 0 0 0-1-2.6c3.4-.4 7-1.7 7-7.5a6 6 0 0 0-1.6-4.2A5.6 5.6 0 0 0 20.2 0S19 0 16 2a14 14 0 0 0-8 0C5 0 3.8 0 3.8 0a5.6 5.6 0 0 0-.2 3.8A6 6 0 0 0 2 8c0 5.8 3.6 7.1 7 7.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Selected research</h2>
+  <article class="study">
+    <div class="study-visual" id="tomodetr" data-sample="/assets/ts-89-8.json">
+      <img src="/assets/tomodetr-comparison.png" width="1600" height="768" alt="Four reference rings in the same CZII sample. DeepFinder returns two unmatched centers marked by crosses. TomoDETR matches all four with green dots.">
+      <div class="controls" hidden>
+        <button type="button" aria-label="Pause 3D rotation">Pause</button>
+        <input type="range" min="0" max="360" value="20" aria-label="Rotate both 3D views">
+        <a href="https://github.com/JackBo04/TomoDETR/blob/main/site/assets/volume/PROVENANCE.md" title="View sample provenance">TS_89_8</a>
+      </div>
+    </div>
+    <div class="study-copy">
+      <h3><a href="/TomoDETR/">TomoDETR: Point-Set Prediction with Cross-Window Refinement for Cryo-ET Particle Localization</a></h3>
+      <p class="authors"><strong>Huangbo Zou</strong>, Suyi Chen, Mengxue Wang, Yilai Li, Zhaoqian Wang, Haibin Ling</p>
+      <p>TomoDETR predicts particle centers directly and refines them across overlapping windows. In this sample, it finds all four particles where DeepFinder merges them into one region.</p>
+      <div class="links"><a class="demo" href="/TomoDETR/#crowded">Explore in 3D <span aria-hidden="true">↗</span></a><a href="https://openreview.net/forum?id=i45Kyug4G9">Paper</a><a href="https://github.com/JackBo04/TomoDETR">Code</a></div>
+    </div>
+  </article>
+  <article class="study">
+    <div class="study-visual" id="rotation">
+      <img src="/assets/rotation-rigid.svg" width="660" height="300" alt="The same cube at two orientations">
+      <div class="controls" hidden>
+        <label for="turn">Rotation</label>
+        <input type="range" id="turn" min="0" max="180" value="55">
+        <output for="turn">55°</output>
+      </div>
+    </div>
+    <div class="study-copy">
+      <h3><a href="https://openreview.net/forum?id=FIreOuJLn2">Rotated, but How Far? Diagnosing and Improving Object-Rotation Reasoning in VLMs</a></h3>
+      <p class="authors">Zhaochen Wang, Yujun Cai, <strong>Huangbo Zou</strong>, Hower Yang, Naipeng Dong, Miao Xu, Haibin Ling</p>
+      <p>How far has an object turned? We study when vision-language models misjudge rotation angles and how to improve their estimates.</p>
+      <div class="links"><a href="https://openreview.net/forum?id=FIreOuJLn2">Paper <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </article>
+</section>
+
+<section class="section tools" aria-labelledby="tools-title">
+  <h2 id="tools-title">Research software</h2>
+  <div class="pair">
+    <div>
+      <h3><a href="https://github.com/JackBo04/cryoem-simulation-toolkit">Cryo-EM Simulation Toolkit <span aria-hidden="true">↗</span></a></h3>
+      <p>GPU-accelerated projections for studying how microscope optics and noise affect cryo-EM images.</p>
+    </div>
+    <div>
+      <h3><a href="https://github.com/JackBo04/pnp-admm-ctf-denoising">CTF-constrained PnP-ADMM <span aria-hidden="true">↗</span></a></h3>
+      <p>A framework for comparing denoisers under the same contrast transfer function model for cryo-EM.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <ul class="entries">
+    <li><div><h3><a href="https://www.ntu.edu.sg/">Nanyang Technological University, Singapore</a></h3><p>Master of Science in Artificial Intelligence (MSAI)</p></div><span>Spring 2027 intake</span></li>
+    <li><div><h3><a href="https://en.tongji.edu.cn/">Tongji University</a></h3><p>Bachelor of Engineering in Surveying and Mapping Engineering</p></div><span>2022 – 2026</span></li>
+    <li><div><h3><a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a></h3><p>Exchange student</p></div><span>Jan – May 2025</span></li>
+  </ul>
+  <h3 class="honors">Selected honors</h3>
+  <p>Tongji University Outstanding Student Scholarship, First Prize (2024) and Second Prize (2025).<br>Tongji University Student Overseas/Outbound Exchange Scholarship (2026).</p>
+</section>
+
+<section class="section photography" aria-labelledby="photography-title">
+  <h2 id="photography-title">Photography</h2>
+  <p>Outside research, I enjoy photography, filmmaking, hiking and middle- and long-distance running.</p>
+  <a class="filmstrip" href="/misc/" aria-label="Browse the photography collection">
+    <img loading="lazy" width="1920" height="1280" src="/images/photograph/songzanlinsi.jpg" alt="Prayer flags above a monastery in Shangri-La">
+    <img loading="lazy" width="1931" height="1280" src="/images/photograph/hope.jpg" alt="Sunlight on trees between buildings in Hong Kong">
+    <img loading="lazy" width="1920" height="1280" src="/images/photograph/macao.jpg" alt="A bus shelter framing the sky in Macao">
+  </a>
+  <a class="more" href="/misc/">All photographs →</a>
+</section>

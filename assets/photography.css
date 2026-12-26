@@ -1,0 +1,135 @@
+.gallery-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: clamp(2rem, 6vw, 4rem) 0 clamp(1.5rem, 3vw, 2rem);
+}
+
+.gallery-heading h1 {
+  font: 400 clamp(2.5rem, 5vw, 3.6rem)/1.1 var(--serif);
+  letter-spacing: -.035em;
+  margin: 0;
+}
+
+.gallery-heading p,
+.gallery figcaption {
+  margin: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+.gallery-heading span {
+  padding-left: 1em;
+  margin-left: .8em;
+  border-left: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: 2.5rem;
+}
+
+.gallery figure { margin: 0; }
+.gallery-wide { grid-column: 1 / -1; }
+.gallery a { display: block; cursor: zoom-in; background: var(--line); }
+.gallery a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.gallery img { display: block; width: 100%; height: auto; }
+
+.gallery figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: .75rem;
+}
+
+.gallery-title {
+  color: var(--ink);
+  font: 400 1.4rem/1.2 var(--serif);
+  letter-spacing: -.02em;
+}
+
+.gallery figure:hover .gallery-title { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The native dialog handles focus containment, Escape and return focus. */
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer:not([open]) { display: none; }
+.photo-viewer::backdrop { background: rgb(10 15 14 / 98%); }
+.photo-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  width: min(96vw, 1920px);
+  height: 95vh;
+  height: 95dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #f7f6f0;
+  margin: auto;
+}
+
+.viewer-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewer-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .84rem;
+  color: #c4cac7;
+}
+
+.viewer-count { padding-left: .75rem; font-variant-numeric: tabular-nums; }
+.viewer-caption { text-align: center; }
+.viewer-caption .gallery-title { display: block; color: #fff; margin-bottom: .2rem; }
+
+.photo-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.photo-viewer button:hover { background: #26312d; color: white; }
+.photo-viewer button:focus-visible { outline: 2px solid currentColor; }
+.photo-viewer svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+@media (max-height: 500px) {
+  .photo-viewer[open] { gap: 0; }
+  .viewer-caption .gallery-title { display: inline; margin-right: 1rem; font-size: 1.1rem; }
+}

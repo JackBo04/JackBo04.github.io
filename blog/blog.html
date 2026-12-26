@@ -1,24 +1,15 @@
 ---
-layout: blog_layout
-title: Blog
+layout: default
+title: Research notes
 permalink: /blog/
+description: Research notes and experiment reports by Huangbo Zou.
 ---
 
-<!-- <div class="col-sm-8 blog-main">
-  {% for post in site.posts %}
-  <div class="blog-post">
-    <h2 class="blog-post-title">
-      <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-    </h2>
-    <p class="blog-post-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
-    {{ post.excerpt }}
-    <p>
-      <a href="{{ post.url | prepend: site.baseurl }}">继续阅读</a>
-    </p>
-  </div>
-  {% endfor %}
-</div> -->
-
-<p>
-  To be updated...
-</p>
+<section class="section notes">
+  <h1>Research notes</h1>
+  <ul class="entries">
+    <li><div><h3><a href="/TomoDETR/#crowded">When four particles look like one ↗</a></h3><p>Compare two approaches to localizing individual particles in the same 3D volume.</p></div></li>
+    <li><div><h3><a href="https://github.com/JackBo04/cryoem-simulation-toolkit/blob/main/EXPERIMENT_REPORT.md">Simulating cryo-EM projections ↗</a></h3><p>Experiment report on projection methods, masking and contrast transfer functions. In Chinese.</p></div></li>
+    <li><div><h3><a href="https://github.com/JackBo04/pnp-admm-ctf-denoising/blob/main/EXPERIMENT_REPORT.md">CTF-constrained denoising ↗</a></h3><p>Implementation and experiments with plug-and-play denoisers. In Chinese.</p></div></li>
+  </ul>
+</section>

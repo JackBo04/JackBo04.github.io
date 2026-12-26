@@ -1,54 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-E00L9PT3V9"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-E00L9PT3V9");
-    </script>
-    <title>{{ site.name }}</title>
-
-    <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
-
-    <meta name="author" content="{{ site.name }}" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="{{ site.baseurl }}/style.css"
-    />
-    <link
-      rel="canonical"
-      href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link rel="stylesheet" href="/assets/home.css?v=20261015-original">
-  </head>
-
-  <body>
-<table class="page"><tbody><tr><td>
-<nav aria-label="Main navigation"><a href="/">Homepage</a><a href="/blog/">Blog</a><a href="/misc/">Misc</a></nav>
-<table class="intro"><tbody><tr><td class="intro-text"><h1>Huangbo Zou</h1><p>I am a Research Assistant at <a href="https://www.westlake.edu.cn/">Westlake University</a>, working with Prof. <a href="https://haibinling.github.io/">Haibin Ling</a>.</p><p>I received my B.Eng. from <a href="https://en.tongji.edu.cn/">Tongji University</a> in 2026 and was an exchange student at <a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a>.</p><p>My research focuses on 3D perception and spatial reasoning, with applications in cryo-electron tomography and vision-language models.</p><p class="contact"><a href="mailto:torches17@outlook.com">Email</a> &nbsp;/&nbsp; <a href="https://github.com/JackBo04">GitHub</a></p></td><td class="intro-photo"><img src="/images/zhb.jpg" alt="Huangbo Zou"></td></tr></tbody></table>
-<section id="research"><h2>Research</h2><p>My research interests include 3D computer vision, vision-language models, embodied AI, and AI for science.</p></section>
-<table class="papers"><tbody><tr class="paper"><td class="paper-figure"><a href="https://jackbo04.github.io/TomoDETR/" aria-label="Explore the TomoDETR interactive project page"><img id="tomodetr-preview" src="/assets/tomodetr.gif" alt="Rotating 3D views of DeepFinder foreground and TomoDETR particle coordinates" width="600" height="330"></a><button class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause animation</button></td><td class="paper-text"><h3><a href="https://jackbo04.github.io/TomoDETR/">TomoDETR: Point-Set Prediction with Cross-Window Refinement for Cryo-ET Particle Localization</a></h3><p class="authors"><strong>Huangbo Zou</strong>, Suyi Chen, Mengxue Wang, Yilai Li, Zhaoqian Wang, Haibin Ling</p><p class="blurb">Direct particle coordinates from point annotations, with learned refinement across overlapping windows.</p><div class="paper-links"><a href="https://openreview.net/forum?id=i45Kyug4G9">Paper</a><a href="https://github.com/JackBo04/TomoDETR">Code</a><a href="https://jackbo04.github.io/TomoDETR/">Project page</a></div></td></tr><tr class="paper"><td class="paper-figure"><a href="https://openreview.net/forum?id=FIreOuJLn2"><img src="/assets/rotation-rigid.svg" alt="Illustration of the change in orientation between two objects" width="660" height="300"></a></td><td class="paper-text"><h3><a href="https://openreview.net/forum?id=FIreOuJLn2">Rotated, but How Far? Diagnosing and Improving Object-Rotation Reasoning in VLMs</a></h3><p class="authors">Zhaochen Wang, Yujun Cai, <strong>Huangbo Zou</strong>, Hower Yang, Naipeng Dong, Miao Xu, Haibin Ling</p><p class="blurb">Studying how vision-language models reason about changes in object orientation.</p><div class="paper-links"><a href="https://openreview.net/forum?id=FIreOuJLn2">Paper</a></div></td></tr></tbody></table>
-<section class="education"><h2>Education</h2><div class="edu-row"><div><strong>Tongji University</strong><p>Bachelor of Engineering · Surveying and Mapping Engineering</p></div><span class="date">2022 — 2026</span></div><div class="edu-row"><div><strong>The Hong Kong Polytechnic University</strong><p>Exchange student</p></div><span class="date">Jan — May 2025</span></div></section>
-<section><h2>Selected Honors</h2><p class="compact">Tongji University Outstanding Student Scholarship — First Prize (2024), Second Prize (2025).<br>Tongji University Student Overseas/Outbound Exchange Scholarship (2026).</p></section>
-<section><h2>Misc</h2><p>I enjoy photography, filmmaking, hiking, and middle- and long-distance running. You can find some of my <a href="/misc/">photography here</a>.</p></section>
-<footer>Last updated: October, 2026. Thanks for the <a href="https://jonbarron.info">template</a>.</footer>
-</td></tr></tbody></table>
-<script src="/assets/home.js?v=20261015" defer></script>
-</body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.name | escape }}</title>
+  <meta name="author" content="{{ site.name | escape }}">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#fafbf8">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.name | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{% if page.photography %}{{ '/images/photograph/songzanlinsi.jpg' | absolute_url }}{% else %}{{ '/images/zhb.jpg' | absolute_url }}{% endif %}">
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/home.css?v=20261226">
+  {% if page.photography %}
+  <link rel="stylesheet" href="/assets/photography.css">
+  <script defer src="/assets/photography.js"></script>
+  {% endif %}
+  {% if page.url == '/' %}
+  <script defer src="/assets/home.js?v=20261226"></script>
+  <script defer src="/assets/rotation.js"></script>
+  {% endif %}
+  {% if jekyll.environment == 'production' %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E00L9PT3V9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E00L9PT3V9');
+  </script>
+  {% endif %}
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="signature" href="/" aria-label="Huangbo Zou, home">
+      <img src="/assets/mark.svg" width="32" height="32" alt="">
+      <span>HZ</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#research">Research</a>
+      <a href="/#education">Education</a>
+      <a href="/blog/"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Notes</a>
+      <a href="/misc/"{% if page.photography %} aria-current="page"{% endif %}>Photography</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+  <footer class="wrap colophon">
+    <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
