@@ -14,21 +14,21 @@
   svg.innerHTML = `
     <defs>
       <linearGradient id="die-enamel" x2="0.15" y2="1">
-        <stop stop-color="#449c91"/><stop offset="1" stop-color="#196d69"/>
+        <stop stop-color="#658bff"/><stop offset="1" stop-color="#2750cd"/>
       </linearGradient>
       <linearGradient id="die-top" x2="0.75" y2="1">
-        <stop stop-color="#f3fbf9"/><stop offset="1" stop-color="#c0d5df"/>
+        <stop stop-color="#ffffff"/><stop offset="1" stop-color="#c4d4fb"/>
       </linearGradient>
       <linearGradient id="die-dot" x2="0.25" y2="1">
-        <stop stop-color="#c7dfdf"/><stop offset=".52" stop-color="#f5fbf9"/>
+        <stop stop-color="#d4e1fc"/><stop offset=".52" stop-color="#ffffff"/>
       </linearGradient>
       <filter id="die-shadow" x="-40%" y="-60%" width="180%" height="220%">
         <feGaussianBlur stdDeviation="10"/>
       </filter>
     </defs>
     <path d="M342 167 Q400 111 458 167 M437 165 L458 167 L454 147"
-          fill="none" stroke="#39796f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="400" y="203" fill="#356a67" font-family="Georgia, serif" font-size="32"
+          fill="none" stroke="#3b5db6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="400" y="203" fill="#324fa7" font-family="Georgia, serif" font-size="32"
           text-anchor="middle">Δθ</text>`;
 
   const rad = Math.PI / 180;
@@ -49,22 +49,22 @@
     const die = document.createElementNS(svg.namespaceURI, 'g');
     die.setAttribute('transform', `translate(${x} 155)`);
     die.innerHTML = `
-      <g filter="url(#die-shadow)" opacity=".26" fill="#194a46">
+      <g filter="url(#die-shadow)" opacity=".26" fill="#1a3776">
         <rect x="-80" y="-80" width="160" height="160" rx="12"/>
       </g>
       ${[5, 4, 2, 3].map(n => `
         <g class="die-side">
           <rect x="-80" y="-80" width="160" height="160" fill="url(#die-enamel)"
-                stroke="#265e5d" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="-80" y="-80" width="160" height="160" fill="#082d35"/>
+                stroke="#214baf" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="-80" y="-80" width="160" height="160" fill="#04154d"/>
           ${dots[n].map(([x, y]) => `
-            <circle cx="${x}" cy="${y}" r="13" stroke="#153c40" stroke-opacity=".42"
+            <circle cx="${x}" cy="${y}" r="13" stroke="#193270" stroke-opacity=".42"
                     stroke-width="2.2" fill="url(#die-dot)"/>`).join('')}
         </g>`).join('')}
       <g class="die-lid">
         <rect x="-80" y="-80" width="160" height="160" fill="url(#die-top)"
-              stroke="#749295" stroke-width="2.4" stroke-linejoin="round"/>
-        <circle r="18" fill="#195853" stroke="#fff" stroke-width="2.3"/>
+              stroke="#728dcc" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle r="18" fill="#234bc9" stroke="#fff" stroke-width="2.3"/>
       </g>`;
     svg.append(die);
     const sides = die.querySelectorAll('.die-side');

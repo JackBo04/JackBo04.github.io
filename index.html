@@ -29,7 +29,7 @@ permalink: /
   <h2 id="research-title">Selected research</h2>
   <article class="study">
     <div class="study-visual" id="tomodetr" data-sample="/assets/ts-89-8.json">
-      <img src="/assets/tomodetr-comparison.png" width="1600" height="768" alt="Four reference rings in the same CZII sample. DeepFinder returns two unmatched centers marked by crosses. TomoDETR matches all four with green dots.">
+      <img src="/assets/tomodetr-comparison.png?v=2" width="1600" height="768" alt="Four reference rings in the same CZII sample. DeepFinder returns two unmatched centers marked by crosses. TomoDETR matches all four with blue dots.">
       <div class="controls" hidden>
         <button type="button" aria-label="Pause 3D rotation">Pause</button>
         <input type="range" min="0" max="360" value="20" aria-label="Rotate both 3D views">
@@ -39,7 +39,7 @@ permalink: /
     <div class="study-copy">
       <h3><a href="/TomoDETR/">TomoDETR: Point-Set Prediction with Cross-Window Refinement for Cryo-ET Particle Localization</a></h3>
       <p class="authors"><strong>Huangbo Zou</strong>, Suyi Chen, Mengxue Wang, Yilai Li, Zhaoqian Wang, Haibin Ling</p>
-      <p>TomoDETR predicts particle centers directly and refines them across overlapping windows. In this sample, it finds all four particles where DeepFinder merges them into one region.</p>
+      <p>TomoDETR predicts particle centers directly and refines them across overlapping windows. In this sample, it locates all four particles. DeepFinder returns two centers, both outside the 3 nm tolerance.</p>
       <div class="links"><a class="demo" href="/TomoDETR/#crowded">Explore in 3D <span aria-hidden="true">↗</span></a><a href="https://openreview.net/forum?id=i45Kyug4G9">Paper</a><a href="https://github.com/JackBo04/TomoDETR">Code</a></div>
     </div>
   </article>

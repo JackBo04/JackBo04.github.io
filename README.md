@@ -31,7 +31,7 @@ Open [localhost:4000](http://localhost:4000/). The [Pages workflow](.github/work
 
 ## Figure sources
 
-The 3D comparison uses [recorded foreground faces](https://github.com/JackBo04/TomoDETR/blob/4963dca1d6b327b507f61d6005f4d9775cf6b744/site/assets/stages/surface.json) and [center coordinates](https://github.com/JackBo04/TomoDETR/blob/4963dca1d6b327b507f61d6005f4d9775cf6b744/site/assets/volume/scene.json). The [compact data](assets/ts-89-8.json) stores each exposed voxel face by its minimum corner and signed normal axis. Both cameras use the same projection. The rings are reference positions, crosses are unmatched predictions, and green dots are matches at a 3 nm tolerance. [Data provenance](https://github.com/JackBo04/TomoDETR/blob/main/site/assets/volume/PROVENANCE.md)
+The 3D comparison uses [recorded foreground faces](https://github.com/JackBo04/TomoDETR/blob/4963dca1d6b327b507f61d6005f4d9775cf6b744/site/assets/stages/surface.json) and [center coordinates](https://github.com/JackBo04/TomoDETR/blob/4963dca1d6b327b507f61d6005f4d9775cf6b744/site/assets/volume/scene.json). The [compact data](assets/ts-89-8.json) stores each exposed voxel face by its minimum corner and signed normal axis. Both cameras use the same projection. The rings are reference positions, crosses are unmatched predictions, and blue dots are matches at a 3 nm tolerance. [Data provenance](https://github.com/JackBo04/TomoDETR/blob/main/site/assets/volume/PROVENANCE.md)
 
 The dice illustrate a rotation about a vertical axis. They are an interactive illustration created for the site.
 

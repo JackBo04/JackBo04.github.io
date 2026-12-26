@@ -9,7 +9,7 @@ function plotComparison(canvas, sample, degrees) {
   const tilt = 0.84, a = Math.cos(tilt), b = Math.sin(tilt);
   const scale = 4.62;
   ctx.setTransform(canvas.width / 800, 0, 0, canvas.height / 384, 0, 0);
-  ctx.fillStyle = '#edf3f1';
+  ctx.fillStyle = '#f2f5fc';
   ctx.fillRect(0, 0, 800, 384);
   ctx.lineJoin = ctx.lineCap = 'round';
   const project = ([x, y, z]) => [
@@ -32,14 +32,14 @@ function plotComparison(canvas, sample, degrees) {
   const plane = z => [[-w,-h,z],[w,-h,z],[w,h,z],[-w,h,z]].map(project);
   const top = plane(d), bottom = plane(-d);
   function volume() {
-    path(bottom, '#9baea9', 1.45, '#dfeae6');
+    path(bottom, '#91a3c5', 1.45, '#e4ebfa');
     for (let i=1; i<6; i++) {
       const x=w*(i/3-1), y=h*(i/3-1);
-      path([project([x,-h,-d]),project([x,h,-d])], '#c3d5cf', 1);
-      path([project([-w,y,-d]),project([w,y,-d])], '#c3d5cf', 1);
+      path([project([x,-h,-d]),project([x,h,-d])], '#c7d4ec', 1);
+      path([project([-w,y,-d]),project([w,y,-d])], '#c7d4ec', 1);
     }
-    for (let i=0; i<4; i++) path([top[i],bottom[i]], '#a0b6ae', 1.35);
-    path([...top,top[0]], '#a0b6ae', 1.45);
+    for (let i=0; i<4; i++) path([top[i],bottom[i]], '#9cadd0', 1.35);
+    path([...top,top[0]], '#9cadd0', 1.45);
   }
   function foreground() {
     const normals = [-b*s, -b*c, a];
@@ -66,23 +66,23 @@ function plotComparison(canvas, sample, degrees) {
       const [x,y] = project(p);
       if (matched) {
         const base = project([p[0],p[1],-d]);
-        path([base,[x,y]], '#6b9a8f', 1.7);
-        circle(...base.slice(0,2), 5, '#8ab4a7');
+        path([base,[x,y]], '#7598e9', 1.7);
+        circle(...base.slice(0,2), 5, '#95aef1');
       }
     }
     for (const p of sample.reference) {
       const [x,y] = project(p);
-      circle(x,y,16,null,'#fbfffe',5);
-      circle(x,y,16,null,'#29443e',2.4);
+      circle(x,y,16,null,'#ffffff',5);
+      circle(x,y,16,null,'#273456',2.4);
     }
     for (const p of points) {
       const [x,y] = project(p);
       if (matched) {
         const gradient=ctx.createRadialGradient(x-3,y-4,1,x,y,10);
-        gradient.addColorStop(0,'#38b99d'); gradient.addColorStop(1,'#006552');
+        gradient.addColorStop(0,'#7397ff'); gradient.addColorStop(1,'#123dce');
         circle(x,y,10,gradient,'#fff',1.8);
       } else {
-        for (const [stroke,width] of [['#fff',8], ['#ad3528',4.3]]) {
+        for (const [stroke,width] of [['#fff',8], ['#b13826',4.3]]) {
           for (const k of [1,-1]) path([[x-7,y-7*k],[x+7,y+7*k]],stroke,width);
         }
       }
@@ -96,10 +96,10 @@ function plotComparison(canvas, sample, degrees) {
     picks(direct ? sample.direct : sample.native, direct);
     ctx.textAlign='center';
     ctx.font='600 27px Helvetica, Arial, sans-serif';
-    ctx.fillStyle=direct ? '#075f50' : '#784822';
+    ctx.fillStyle=direct ? '#1946c3' : '#83481e';
     ctx.fillText(direct ? 'TomoDETR' : 'DeepFinder',0,326-152);
     ctx.font='22px Helvetica, Arial, sans-serif';
-    ctx.fillStyle='#394e47';
+    ctx.fillStyle='#3b4761';
     ctx.fillText(direct ? '4 of 4 localized' : '0 of 4 localized',0,356-152);
     ctx.restore();
   }
